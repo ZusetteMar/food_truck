@@ -1,26 +1,51 @@
-import { Injectable } from '@nestjs/common';
+// src\foods\foods.service.ts
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateFoodDto } from './dto/create-food.dto';
 import { UpdateFoodDto } from './dto/update-food.dto';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Food } from './entities/food.entity';
+import { Repository } from 'typeorm';
 
 @Injectable()
 export class FoodsService {
-  create(createFoodDto: CreateFoodDto) {
-    return 'This action adds a new food';
+  constructor(
+    @InjectRepository(Food)
+    private readonly foodRepository: Repository<Food>,
+  ) {}
+
+  async create(createFoodDto: CreateFoodDto) {
+    const food = this.foodRepository.create(createFoodDto);
+    return await this.foodRepository.save(food);
   }
 
-  findAll() {
-    return `This action returns all foods`;
+  async findAll() {
+    const foods = await this.foodRepository.find();
+    return foods;
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} food`;
+  async findOne(id: number) {
+    const food = await this.foodRepository.findOneBy({ id });
+    if (!food) {
+      throw new NotFoundException('comida con el id ${id} no encontrad');
+    }
+    return food;
   }
 
-  update(id: number, updateFoodDto: UpdateFoodDto) {
-    return `This action updates a #${id} food`;
+  async update(id: number, UpdateDto: UpdateFoodDto) {
+    const food = await this.foodRepository.findOneBy({ id });
+    if (!food) {
+      throw new NotFoundException('comida con el id ${id} no encontrada');
+    }
+    const UpdatedFoodDto = this.foodRepository.merge(food, UpdateDto);
+    return this.foodRepository.save(UpdatedFoodDto);
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} food`;
+  async remove(id: number) {
+    const food = await this.foodRepository.findOneBy({ id });
+    if (!food) {
+      throw new NotFoundException(`comida con el id ${id} no encontrada`);
+    }
+    await this.foodRepository.delete(id);
+    return { message: 'comida con el id ${id} eliminada' };
   }
 }
