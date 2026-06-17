@@ -4,6 +4,9 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { FoodsModule } from './foods/foods.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { UsersModule } from './users/users.module';
+import { AuthModule } from './auth/auth/auth.module';
+import { CategoriesModule } from './categories/categories.module';
 
 @Module({
   imports: [
@@ -16,7 +19,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
       database:'food',
       autoLoadEntities: true,
       synchronize:true,
-    }), FoodsModule],
+    }), FoodsModule, UsersModule, AuthModule, CategoriesModule],
   controllers: [AppController],
   providers: [AppService],
 })

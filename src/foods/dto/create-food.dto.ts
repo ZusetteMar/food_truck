@@ -1,4 +1,5 @@
 import { IsNotEmpty, IsNumber, IsString } from 'class-validator';
+import { Category } from '../../categories/entities/category.entity';
 
 export class CreateFoodDto {
   @IsString()
@@ -15,5 +16,5 @@ export class CreateFoodDto {
   image!: string;
   @IsNotEmpty()
   @IsString()
-  category!: string;
+  category!: Category;
 }

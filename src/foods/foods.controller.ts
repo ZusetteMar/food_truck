@@ -6,6 +6,7 @@ import {
   Patch,
   Param,
   Delete,
+  //UseGuards,
 } from '@nestjs/common';
 import { FoodsService } from './foods.service';
 import { CreateFoodDto } from './dto/create-food.dto';
@@ -15,6 +16,7 @@ import { UpdateFoodDto } from './dto/update-food.dto';
 export class FoodsController {
   constructor(private readonly foodsService: FoodsService) {}
 
+  //@UseGuards(AuthGuard('jwt'))
   @Post()
   create(@Body() createFoodDto: CreateFoodDto) {
     return this.foodsService.create(createFoodDto);
@@ -39,4 +41,8 @@ export class FoodsController {
   remove(@Param('id') id: string) {
     return this.foodsService.remove(+id);
   }
+}
+
+function AuthGuard(arg0: string): Function | import("@nestjs/common").CanActivate {
+  throw new Error('Function not implemented.');
 }
